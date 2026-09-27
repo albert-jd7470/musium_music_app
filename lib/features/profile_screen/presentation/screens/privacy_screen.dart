@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class PrivacyScreen extends StatelessWidget {
   const PrivacyScreen({Key? key}) : super(key: key);
@@ -71,11 +72,19 @@ class PrivacyScreen extends StatelessWidget {
               ),
               const SizedBox(height: 32),
               Center(
-                child: Text(
-                  '© 2026 JD. All rights reserved.',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.white.withOpacity(0.3),
+                child: GestureDetector(
+                  onTap: () async {
+                    final url = Uri.parse('https://jd-portifolio.vercel.app/');
+                    if (await canLaunchUrl(url)) {
+                      await launchUrl(url);
+                    }
+                  },
+                  child: Text(
+                    '© 2026 JD. All rights reserved.',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.white.withOpacity(0.3),
+                    ),
                   ),
                 ),
               ),

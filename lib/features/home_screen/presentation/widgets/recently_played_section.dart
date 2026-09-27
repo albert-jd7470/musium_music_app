@@ -47,7 +47,7 @@ class RecentlyPlayedSection extends StatelessWidget {
                   final song = items[index];
                   return GestureDetector(
                     onTap: () {
-                      Provider.of<AudioProvider>(context, listen: false).playSong(song);
+                      Provider.of<AudioProvider>(context, listen: false).playQueue(items, initialIndex: index);
                       context.push('/playing');
                     },
                     child: Container(

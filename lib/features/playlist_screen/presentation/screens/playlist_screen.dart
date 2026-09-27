@@ -53,7 +53,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
 
     if (_playModeIndex == 0) {
       audioProvider.setLoopMode(LoopMode.off);
-      audioProvider.playSong(songs.first);
+      audioProvider.playQueue(songs);
     } else if (_playModeIndex == 1) {
       audioProvider.setLoopMode(LoopMode.off);
       audioProvider.playQueue(songs);

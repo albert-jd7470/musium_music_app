@@ -87,12 +87,15 @@ class TrendingProvider extends ChangeNotifier {
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = response.data;
         if (responseData['status'] == 'SUCCESS' && responseData['data'] != null) {
-          // The API returns an 'albums' array which contains the trending songs for this module.
-          final List<dynamic> albums = responseData['data']['albums'] ?? [];
+          // The API returns an 'albums' array which contains the trending songs/albums for this module.
+          final List<dynamic> items = responseData['data']['albums'] ?? [];
           
-          _trendingSongs = albums.map<SongModel?>((json) {
+          _trendingSongs = items.map<SongModel?>((json) {
             try {
-              return SongModel.fromJson(json);
+              if (json['type'] == 'song') {
+                return SongModel.fromJson(json);
+              }
+              return null;
             } catch (e) {
               debugPrint('Error parsing trending song: $e');
               return null;

@@ -227,9 +227,9 @@ class _ArtistScreenState extends State<ArtistScreen> {
                             final audioProvider = Provider.of<AudioProvider>(context, listen: false);
 
                             if (_playModeIndex == 0) {
-                              // Play a single song (the first one) and stop
+                              // Play the entire queue and stop at the end
                               audioProvider.setLoopMode(LoopMode.off);
-                              audioProvider.playSong(topTracks.first);
+                              audioProvider.playQueue(topTracks);
                             } else if (_playModeIndex == 1) {
                               // Play the entire queue and stop at the end
                               audioProvider.setLoopMode(LoopMode.off);

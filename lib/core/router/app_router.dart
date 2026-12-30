@@ -17,7 +17,7 @@ import '../../features/profile_screen/presentation/screens/privacy_screen.dart';
 import '../../features/playlist_screen/presentation/screens/playlist_screen.dart';
 import '../../core/models/playlist_model.dart';
 
-final GlobalKey<NavigatorState> _rootNavigatorKey =
+final GlobalKey<NavigatorState> rootNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: 'root');
 final GlobalKey<NavigatorState> _shellNavigatorHomeKey =
     GlobalKey<NavigatorState>(debugLabel: 'shellHome');
@@ -25,12 +25,12 @@ final GlobalKey<NavigatorState> _shellNavigatorSearchKey =
     GlobalKey<NavigatorState>(debugLabel: 'shellSearch');
 
 final goRouter = GoRouter(
-  navigatorKey: _rootNavigatorKey,
+  navigatorKey: rootNavigatorKey,
   initialLocation: '/splash',
   routes: [
     GoRoute(
       path: '/splash',
-      parentNavigatorKey: _rootNavigatorKey,
+      parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (context, state) => const NoTransitionPage(
         child: SplashScreen(),
       ),
@@ -38,27 +38,27 @@ final goRouter = GoRouter(
     // Auth routes
     GoRoute(
       path: '/login',
-      parentNavigatorKey: _rootNavigatorKey,
+      parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (context, state) => const NoTransitionPage(
         child: LoginScreen(),
       ),
     ),
     GoRoute(
       path: '/signup',
-      parentNavigatorKey: _rootNavigatorKey,
+      parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (context, state) => const NoTransitionPage(
         child: SignupScreen(),
       ),
     ),
     GoRoute(
       path: '/privacy',
-      parentNavigatorKey: _rootNavigatorKey,
+      parentNavigatorKey: rootNavigatorKey,
       builder: (context, state) => const PrivacyScreen(),
     ),
     // Full screen route outside the bottom nav shell
     GoRoute(
       path: '/playing',
-      parentNavigatorKey: _rootNavigatorKey,
+      parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (context, state) {
         final song = state.extra as SongModel?;
         return CustomTransitionPage(
@@ -80,7 +80,7 @@ final goRouter = GoRouter(
     ),
     GoRoute(
       path: '/playlist/:id',
-      parentNavigatorKey: _rootNavigatorKey,
+      parentNavigatorKey: rootNavigatorKey,
       builder: (context, state) {
         final playlist = state.extra as PlaylistModel;
         return PlaylistScreen(playlist: playlist);
@@ -88,7 +88,7 @@ final goRouter = GoRouter(
     ),
     GoRoute(
       path: '/artist/:id',
-      parentNavigatorKey: _rootNavigatorKey,
+      parentNavigatorKey: rootNavigatorKey,
       builder: (context, state) {
         final artistId = state.pathParameters['id'] ?? '';
         final artistName = state.extra as String? ?? 'Artist';

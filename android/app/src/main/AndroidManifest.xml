@@ -54,6 +54,15 @@
           </intent-filter>
         </receiver>
 
+        <!-- Isolated helper activity used for clean cold restarts after Shorebird updates -->
+        <activity
+            android:name=".RestartActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:process=":phoenix"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

@@ -2,14 +2,43 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:musium_music_app/core/presentation/widgets/mini_player.dart';
 import '../../../../features/home_screen/presentation/widgets/custom_bottom_nav_bar.dart';
+import '../utils/responsive_helper.dart';
+import '../widgets/web/web_bottom_player.dart';
+import '../widgets/web/web_sidebar.dart';
 
 class MainLayout extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
-  const MainLayout({Key? key, required this.navigationShell}) : super(key: key);
+  const MainLayout({super.key, required this.navigationShell});
 
   @override
   Widget build(BuildContext context) {
+    final isWide = ResponsiveHelper.isWide(context);
+
+    if (isWide) {
+      return Scaffold(
+        backgroundColor: const Color(0xFF121212),
+        body: Column(
+          children: [
+            Expanded(
+              child: Row(
+                children: [
+                  WebSidebar(navigationShell: navigationShell),
+                  Expanded(
+                    child: Container(
+                      color: const Color(0xFF121212),
+                      child: navigationShell,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const WebBottomPlayer(),
+          ],
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor: const Color(0xFF121212),
       body: Stack(
@@ -24,7 +53,7 @@ class MainLayout extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                 MiniPlayer(),
+                const MiniPlayer(),
                 CustomBottomNavBar(
                   currentIndex: navigationShell.currentIndex,
                   onTap: (index) {

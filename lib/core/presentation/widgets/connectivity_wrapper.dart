@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
@@ -16,13 +17,19 @@ class _ConnectivityWrapperState extends State<ConnectivityWrapper> {
   @override
   void initState() {
     super.initState();
-    InternetConnection().onStatusChange.listen((InternetStatus status) {
-      if (mounted) {
-        setState(() {
-          hasInternet = status == InternetStatus.connected;
+    if (!kIsWeb) {
+      try {
+        InternetConnection().onStatusChange.listen((InternetStatus status) {
+          if (mounted) {
+            setState(() {
+              hasInternet = status == InternetStatus.connected;
+            });
+          }
         });
+      } catch (e) {
+        debugPrint('Internet connection checker error: $e');
       }
-    });
+    }
   }
 
   @override

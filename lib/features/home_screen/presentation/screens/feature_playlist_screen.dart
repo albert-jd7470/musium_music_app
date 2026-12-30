@@ -5,6 +5,8 @@ import '../../../../core/services/playlist_service.dart';
 import '../../../../core/models/featured_item_model.dart';
 import '../../../../core/presentation/widgets/custom_network_image.dart';
 import '../../../../core/presentation/widgets/mini_player.dart';
+import '../../../../core/presentation/utils/responsive_helper.dart';
+import '../../../../core/presentation/widgets/web/web_bottom_player.dart';
 import '../../../../core/presentation/widgets/add_to_playlist_sheet.dart';
 import '../../../../core/providers/audio_provider.dart';
 import '../../../../core/providers/wishlist_provider.dart';
@@ -49,12 +51,16 @@ class _FeaturePlaylistScreenState extends State<FeaturePlaylistScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isWide = ResponsiveHelper.isWide(context);
+
     return Scaffold(
       backgroundColor: const Color(0xFF121212),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.only(bottom: 16.0, left: 8.0, right: 8.0),
-        child: SafeArea(child: MiniPlayer()),
-      ),
+      bottomNavigationBar: isWide
+          ? const WebBottomPlayer()
+          : Padding(
+              padding: const EdgeInsets.only(bottom: 16.0, left: 8.0, right: 8.0),
+              child: SafeArea(child: MiniPlayer()),
+            ),
       body: CustomScrollView(
         slivers: [
           SliverAppBar(

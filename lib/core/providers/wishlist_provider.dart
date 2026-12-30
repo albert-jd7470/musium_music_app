@@ -86,6 +86,14 @@ class WishlistProvider extends ChangeNotifier {
     }
   }
 
+  Future<void> removeFromWishlist(String id) async {
+    final index = _wishlist.indexWhere((s) => s.id == id);
+    if (index != -1) {
+      final song = _wishlist[index];
+      await toggleWishlist(song);
+    }
+  }
+
   Future<void> clearWishlist() async {
     _wishlist.clear();
     notifyListeners();

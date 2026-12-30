@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
 import 'package:just_audio_background/just_audio_background.dart';
+import 'firebase_options.dart';
 import 'core/router/app_router.dart';
 import 'core/providers/audio_provider.dart';
 import 'core/providers/history_provider.dart';
@@ -16,16 +18,34 @@ import 'core/presentation/widgets/connectivity_wrapper.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  await JustAudioBackground.init(
-    androidNotificationChannelId: 'com.ryanheise.bg_demo.channel.audio',
-    androidNotificationChannelName: 'Audio playback',
-    androidNotificationOngoing: true,
-    androidNotificationIcon: 'mipmap/launcher_icon',
-    notificationColor: const Color(0xFF1ED760),
-  );
+  if (!kIsWeb) {
+    try {
+      await JustAudioBackground.init(
+        androidNotificationChannelId: 'com.ryanheise.bg_demo.channel.audio',
+        androidNotificationChannelName: 'Audio playback',
+        androidNotificationOngoing: true,
+        androidNotificationIcon: 'mipmap/launcher_icon',
+        notificationColor: const Color(0xFF1ED760),
+      );
+    } catch (e) {
+      debugPrint('JustAudioBackground init skipped or failed: $e');
+    }
+  }
 
-  await Firebase.initializeApp();
-  await dotenv.load(fileName: ".env");
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (e) {
+    debugPrint('Firebase init error: $e');
+  }
+
+  try {
+    await dotenv.load(fileName: ".env");
+  } catch (e) {
+    debugPrint('dotenv error: $e');
+  }
+
   runApp(
     MultiProvider(
       providers: [
